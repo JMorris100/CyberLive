@@ -15,7 +15,7 @@
 <style>
 /* VOICE: minimal but loud: big type, black and white, one red.
    IDEA: the logo's flash is the heartbeat; on every flash a new threat word takes the screen.
-   PICTURE: one giant cycling word; red dot on the critical ones.
+   PICTURE: one giant cycling word; red dot on the critical ones. Each flash sends a ring burst from the corner logo; the word changes as it lands.
    COLOUR and TYPE: #0B0B0B / #F4F4F2, red #E5242B for the i and critical words. Space Grotesk + Inter.
    LAYOUT: logo top-left, word centre, Coming 2027 and email along the bottom. Follows the visitor's light or dark setting. */
 :root{--dim:.22;--bg:#0B0B0B;--ink:#F4F4F2;--rgb:244,244,242;--red:#E5242B;--beat:3.6s;color-scheme:dark}
@@ -23,7 +23,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-.view{display:none;position:fixed;inset:0}
+.view{display:none;position:fixed;inset:0;z-index:1}
+#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
 /* the logo, flashing as on the live site */
 .lockup{display:flex;align-items:center;gap:.24em;font-size:var(--ls,64px)}
@@ -74,6 +75,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   </div>
 </template>
 
+<canvas id="burst" aria-hidden="true"></canvas>
 <section class="view" id="kinetic">
   <div data-logo></div>
   <h2 class="big"><span class="w" id="kw">Ransomware</span><span class="sub">Tracked live. Sent straight to your team.</span></h2>
@@ -104,11 +106,54 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
       kw.classList.remove('out');
     }, 180);
   };
+  /* burst: every flash sends rings out from the corner logo; the word changes as the burst reaches it */
+  const cv = $('#burst'), cx = cv.getContext('2d');
+  const SPEED = .9; // px per ms
+  let W, H, o = {x: 0, y: 0, r: 20}, rgb = '244,244,242', bursts = [];
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const m = $('.mark').getBoundingClientRect();
+    o = {x: m.left + m.height * 74 / 148, y: m.top + m.height / 2, r: m.height / 2};
+    rgb = getComputedStyle(root).getPropertyValue('--rgb').trim();
+  };
+  const reach = () => { // distance from the logo to the word's first letter
+    const r = kw.getBoundingClientRect();
+    return Math.hypot(Math.max(0, r.left - o.x), Math.max(0, r.top + r.height * .3 - o.y));
+  };
+  const fire = now => {
+    const hot = !!WORDS[(wi + 1) % WORDS.length][1];
+    bursts.push({t: now, hot});
+    setTimeout(nextWord, Math.max(0, reach() / SPEED - 120));
+  };
+  const draw = now => {
+    cx.clearRect(0, 0, W, H);
+    const maxR = Math.hypot(W, H);
+    bursts = bursts.filter(b => (now - b.t) * SPEED < maxR + 400);
+    for (const b of bursts) {
+      for (let k = 0; k < 3; k++) {
+        const r = o.r * .9 + (now - b.t - k * 140) * SPEED;
+        if (r < o.r) continue;
+        const fade = Math.max(0, 1 - r / maxR);
+        const a = (k === 0 ? .75 : .35) * fade;
+        cx.lineWidth = k === 0 ? 2 : 1;
+        cx.strokeStyle = b.hot && k === 0 ? `rgba(229,36,43,${Math.min(1, a * 1.6)})` : `rgba(${rgb},${a})`;
+        cx.beginPath(); cx.arc(o.x, o.y, r, 0, Math.PI * 2); cx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+  addEventListener('resize', size);
+  scheme.addEventListener('change', () => setTimeout(size, 0));
+  size(); document.fonts && document.fonts.ready.then(size);
+
   if (!reduce) {
-    /* restart the flash so each word lands just after the rings light */
+    /* restart the logo flash so bursts leave as the rings light */
     document.querySelectorAll('.arc,.ping').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
-    setTimeout(nextWord, 250);
-    setInterval(() => setTimeout(nextWord, 250), BEAT);
+    const t0 = performance.now();
+    setTimeout(() => fire(performance.now()), 300);
+    setInterval(() => fire(performance.now()), BEAT);
+    requestAnimationFrame(draw);
   }
 }
 </script>
