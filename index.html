@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Live · Coming 2027</title>
+<meta name="description" content="Cyber Live: live cyber threat intelligence for security teams. Coming 2027.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="Cyber Live · Coming 2027">
+<meta property="og:description" content="Live cyber threat intelligence for security teams. Coming 2027.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and quiet; one thing on the screen.
+   IDEA: a live signal: the rings light up one by one, and each one flips the page between black and white.
+   PICTURE: the monochrome Signal C, large and centred.
+   COLOUR and TYPE: brand black #0B0B0B and white #F4F4F2 only; Space Grotesk wordmark, Inter text.
+   LAYOUT: one centred column: mark, wordmark, Coming 2027, contact. */
+:root{color-scheme:dark;--cycle:4s}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0B0B0B;color:#F4F4F2;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;animation:flip var(--cycle) infinite}
+/* each ring lights in turn and flips the page: black, white, black, white, then back to black at rest */
+@keyframes flip{0%,9.9%{background:#0B0B0B;color:#F4F4F2}10%,19.9%{background:#F4F4F2;color:#0B0B0B}20%,29.9%{background:#0B0B0B;color:#F4F4F2}30%,54.9%{background:#F4F4F2;color:#0B0B0B}55%,100%{background:#0B0B0B;color:#F4F4F2}}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,30px);padding:48px 20px;text-align:center}
+.mark{width:clamp(150px,30vmin,260px);height:auto;overflow:visible}
+.arc{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;opacity:.25;animation:var(--cycle) infinite}
+.a1{animation-name:r1}.a2{animation-name:r2}.a3{animation-name:r3}
+@keyframes r1{0%,9.9%{opacity:.25}10%,54.9%{opacity:1}55%,100%{opacity:.25}}
+@keyframes r2{0%,19.9%{opacity:.25}20%,54.9%{opacity:1}55%,100%{opacity:.25}}
+@keyframes r3{0%,29.9%{opacity:.25}30%,54.9%{opacity:1}55%,100%{opacity:.25}}
+.dot,.ping{fill:currentColor}
+.ping{transform-origin:80px 80px;animation:ping var(--cycle) cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}10%,100%{transform:scale(3);opacity:0}}
+h1{margin:0;font:500 clamp(40px,8vw,72px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em}
+.when{margin:0;font-size:clamp(17px,2.4vw,20px)}
+.contact{margin:6px 0 0;font-size:15px}
+.contact span{opacity:.6}
+.contact a{color:inherit;text-decoration:none;border-bottom:1px solid;padding:10px 0 2px}
+.contact a:focus-visible{outline:2px solid;outline-offset:4px}
+footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:13px;opacity:.45}
+@media (prefers-reduced-motion:reduce){body,.arc,.ping{animation:none}.arc{opacity:1}.ping{display:none}}
+@media (max-height:480px){footer{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 160 160" role="img" aria-label="Cyber Live logo: a C made of signal arcs around a live dot">
+    <path class="arc a1" d="M96.97 63.03 A24 24 0 1 0 96.97 96.97"/>
+    <path class="arc a2" d="M112.53 47.47 A46 46 0 1 0 112.53 112.53"/>
+    <path class="arc a3" d="M128.08 31.92 A68 68 0 1 0 128.08 128.08"/>
+    <circle class="ping" cx="80" cy="80" r="9"/>
+    <circle class="dot" cx="80" cy="80" r="9"/>
+  </svg>
+  <h1>cyber live</h1>
+  <p class="when">Coming 2027</p>
+  <p class="contact"><span>Want to be kept informed?</span> <a href="mailto:informed@cyber.live">informed@cyber.live</a></p>
+</main>
+<footer>&copy; <span id="yr">2026</span> Cyber Live</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
