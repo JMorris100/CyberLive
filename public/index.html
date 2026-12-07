@@ -15,7 +15,7 @@
 <style>
 /* VOICE: minimal but loud: big type, black and white, one red.
    IDEA: the logo's flash is the heartbeat; on every flash a new threat word takes the screen.
-   PICTURE: one giant cycling word; red dot on the critical ones. Each flash sends a ring burst from the corner logo; the word changes as it lands.
+   PICTURE: one giant cycling word, the four pillars (News, Vulnerabilities, Trends, Ransomware), each with a short line; red dot on the critical ones (Vulnerabilities, Ransomware). Each flash sends a ring burst from the corner logo; the word changes as it lands.
    COLOUR and TYPE: #0B0B0B / #F4F4F2, red #E5242B for the i and critical words. Space Grotesk + Inter.
    LAYOUT: logo top-left, word centre, Coming 2027 and email along the bottom. Follows the visitor's light or dark setting. */
 :root{--dim:.22;--bg:#0B0B0B;--ink:#F4F4F2;--rgb:244,244,242;--red:#E5242B;--beat:3.6s;color-scheme:dark}
@@ -49,9 +49,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #kinetic .lockup{--ls:clamp(26px,3vw,36px)}
 .big{align-self:center;margin:0;font:700 clamp(56px,15vw,240px)/.92 "Space Grotesk",Inter,sans-serif;letter-spacing:-.055em}
 .big .w{display:block;white-space:nowrap;transition:opacity .18s,transform .18s,filter .18s}
-.big .w.out{opacity:0;transform:translateY(.08em);filter:blur(6px)}
+.big .w.out,.big .w.out+.sub{opacity:0;transform:translateY(.08em);filter:blur(6px)}
 .big .w.hot::after{content:"";display:inline-block;width:.14em;height:.14em;margin-left:.06em;border-radius:50%;background:var(--red)}
-.big .sub{display:block;margin-top:.32em;font:500 clamp(18px,2.2vw,30px)/1.25 Inter,sans-serif;letter-spacing:-.01em;color:rgba(var(--rgb),.6)}
+.big .sub{display:block;transition:opacity .18s;margin-top:.32em;font:500 clamp(18px,2.2vw,30px)/1.25 Inter,sans-serif;letter-spacing:-.01em;color:rgba(var(--rgb),.6)}
 .foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;font-size:clamp(16px,1.5vw,19px)}
 .foot b{font:500 clamp(22px,2.6vw,32px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
 
@@ -78,7 +78,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 <canvas id="burst" aria-hidden="true"></canvas>
 <section class="view" id="kinetic">
   <div data-logo></div>
-  <h2 class="big"><span class="w" id="kw">Ransomware</span><span class="sub">Tracked live. Sent straight to your team.</span></h2>
+  <h2 class="big"><span class="w" id="kw">News</span><span class="sub" id="ks">The stories that matter, as they break.</span></h2>
   <div class="foot"><b>Coming 2027</b><span class="mail"><a href="mailto:informed@cyber.live">informed@cyber.live</a></span></div>
 </section>
 
@@ -94,15 +94,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   const theme = () => { root.dataset.theme = scheme.matches ? 'light' : 'dark'; };
   scheme.addEventListener('change', theme); theme();
 
-  /* one word per flash; the red dot marks the critical ones */
-  const WORDS = [['Ransomware'], ['Zero-days', 1], ['Breaches'], ['Phishing'], ['Exploits', 1], ['Trends'], ['Everything']];
+  /* one pillar per flash: [word, critical (red dot), line under it] */
+  const WORDS = [
+    ['News', 0, 'The stories that matter, as they break.'],
+    ['Vulnerabilities', 1, 'What attackers are exploiting right now.'],
+    ['Trends', 0, 'What is rising this week, and where.'],
+    ['Ransomware', 1, 'Victims and groups, tracked live.'],
+  ];
   let wi = 0;
-  const kw = $('#kw');
+  const kw = $('#kw'), ks = $('#ks');
+  const fit = () => { // shrink a long word (Vulnerabilities) so it fits the screen
+    kw.style.fontSize = '';
+    const over = kw.scrollWidth / kw.clientWidth;
+    if (over > 1) kw.style.fontSize = (1 / over).toFixed(3) + 'em';
+  };
   const nextWord = () => {
     kw.classList.add('out');
     setTimeout(() => {
       wi = (wi + 1) % WORDS.length;
       kw.textContent = WORDS[wi][0]; kw.classList.toggle('hot', !!WORDS[wi][1]);
+      ks.textContent = WORDS[wi][2]; fit();
       kw.classList.remove('out');
     }, 180);
   };
@@ -143,9 +154,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
     }
     requestAnimationFrame(draw);
   };
-  addEventListener('resize', size);
+  addEventListener('resize', () => { size(); fit(); });
   scheme.addEventListener('change', () => setTimeout(size, 0));
-  size(); document.fonts && document.fonts.ready.then(size);
+  size(); fit(); document.fonts && document.fonts.ready.then(() => { size(); fit(); });
 
   if (!reduce) {
     /* restart the logo flash so bursts leave as the rings light */
