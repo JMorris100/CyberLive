@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cyber Live · Vulnerability</title>
+<meta name="description" content="CVEs ranked by what is exploited now (KEV, EPSS, exploit evidence), plus Patch Tuesday coverage.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/vulns.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/vulns.js" defer></script>
+</head>
+<body data-pillar="vulnerabilities">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Cyber Live, today">
+    <svg viewBox="6 6 128 148" aria-hidden="true"><path class="arc" d="M96.97 63.03 A24 24 0 1 0 96.97 96.97"/><path class="arc" d="M112.53 47.47 A46 46 0 1 0 112.53 112.53" opacity=".55"/><path class="arc" d="M128.08 31.92 A68 68 0 1 0 128.08 128.08" opacity=".3"/><circle class="dot" cx="80" cy="80" r="10"/></svg>
+    <span class="word">cyber l<span class="i">ı<span class="tittle"></span></span>ve</span>
+  </a>
+  <nav aria-label="Pillars">
+    <ul class="tabs">
+      <li><a href="/">Today</a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="/news/">News</a></li>
+      <li><a href="/vulnerabilities/" aria-current="page">Vulnerabilities</a></li>
+      <li><a href="/ransomware/">Ransomware</a></li>
+      <li><a href="/trends/">Trends</a></li>
+    </ul>
+  </nav>
+  <div class="menu">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list">Account <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ul class="menu-list" id="menu-list" hidden>
+      <li>Notifications <span class="lbl">Soon</span></li>
+      <li>Sign in <span class="lbl">Soon</span></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+  <div id="vulns" data-view="detail">
+    <a class="v-back mono" href="/vulnerabilities/">← Back to Exploited now</a>
+    <p class="mute" data-status>Loading…</p>
+    <article class="v-detail" hidden>
+      <header class="v-dhead">
+        <div class="row"><span data-d-tier></span><span class="mono mute" style="font-size:12px" data-d-meta></span><span class="chip" data-sample hidden>Sample data</span></div>
+        <h1 data-d-title></h1>
+        <p class="v-verdict" data-d-verdict></p>
+      </header>
+      <div class="grid">
+        <div class="col-main v-dmain">
+          <section aria-labelledby="s-what"><h2 class="lbl" id="s-what">What's happening</h2><p class="v-summary" data-d-summary></p><p class="mute v-small" data-d-summary-src></p></section>
+          <section aria-labelledby="s-fix"><h2 class="lbl" id="s-fix">How to fix it</h2><p class="v-fixstatus" data-d-fixstatus></p><ol class="v-steps" data-d-steps></ol></section>
+          <section aria-labelledby="s-ver"><h2 class="lbl" id="s-ver">Affected versions</h2>
+            <div class="v-table-wrap"><table class="v-table"><thead><tr><th scope="col">Branch</th><th scope="col">Affected</th><th scope="col">Fixed in</th></tr></thead><tbody data-d-versions></tbody></table></div></section>
+          <section aria-labelledby="s-time"><h2 class="lbl" id="s-time">Evidence timeline</h2><ol class="v-timeline" data-d-timeline></ol><p class="mute v-small" data-d-speed></p></section>
+          <section aria-labelledby="s-rel"><h2 class="lbl" id="s-rel">Elsewhere on Cyber Live</h2><div class="v-related" data-d-related></div></section>
+        </div>
+        <aside class="col-side v-dside">
+          <section class="panel v-facts" aria-labelledby="s-facts"><h2 class="lbl" id="s-facts">Key facts</h2><dl data-d-facts></dl></section>
+          <section class="panel v-watch" aria-labelledby="s-watch"><h2 class="lbl" id="s-watch">Your watchlist</h2><p class="h v-watch-big" data-d-watch></p><p class="v-small" data-d-watch-sub></p></section>
+          <div class="v-actions">
+            <button type="button" class="v-btn primary" disabled>Share to Teams or Slack <span class="lbl">Soon</span></button>
+            <button type="button" class="v-btn" disabled>Copy client brief <span class="lbl">Soon</span></button>
+            <button type="button" class="v-btn" disabled>Mark handled <span class="lbl">Soon</span></button>
+          </div>
+          <section class="panel v-sources" aria-labelledby="s-src"><h2 class="lbl" id="s-src">Sources</h2><ul data-d-sources></ul><p class="mute v-small">Outside sources open in a new tab.</p></section>
+        </aside>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

@@ -12,11 +12,11 @@
       ]
     },
     "vulnerabilities": {
-      "metric": "4", "caption": "exploited now and new to KEV this week", "hot": true,
+      "metric": "3", "caption": "to act on now, ranked by exploitation", "hot": true,
       "items": [
-        {"title": "Edge VPN gateway auth bypass", "summary": "In CISA KEV and exploited at scale. EPSS 0.94. Patch available.", "priority": "act", "score": 98},
-        {"title": "File transfer server remote code execution", "summary": "Public exploit and in-the-wild use. Patch available.", "priority": "act", "score": 91},
-        {"title": "Browser zero-day fixed in stable channel", "summary": "Auto-updating; check managed fleets.", "priority": "watch", "score": 60}
+        {"title": "Vendor A Edge VPN gateway: vpn login bypass", "summary": "Patch today. It is being exploited, it faces the internet, and ransomware groups use it.", "priority": "act", "score": 97},
+        {"title": "Vendor B Remote access appliance: remote code execution", "summary": "Apply the workaround now. It is exploited and the patch is not out yet.", "priority": "act", "score": 92},
+        {"title": "Vendor C Managed file transfer: remote code execution", "summary": "Patch today and check for data theft. Attackers are using it to steal files.", "priority": "act", "score": 88}
       ]
     },
     "ransomware": {
