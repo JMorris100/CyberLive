@@ -42,33 +42,33 @@
   </div>
 </header>
 <main id="main">
-  <div id="vulns" data-view="detail">
-    <a class="v-back mono" href="/vulnerabilities/">← Back to Exploited now</a>
-    <p class="mute" data-status>Loading…</p>
-    <article class="v-detail" hidden>
+  <div id="vulns" class="v-detailwrap" data-view="detail">
+    <a class="v-back v-mono" href="/vulnerabilities/">← Back to Exploited now</a>
+    <p class="v-meta" data-status>Loading…</p>
+    <article class="v-detailwrap" style="max-width:none;width:100%" hidden>
       <header class="v-dhead">
-        <div class="row"><span data-d-tier></span><span class="mono mute" style="font-size:12px" data-d-meta></span><span class="chip" data-sample hidden>Sample data</span></div>
+        <div class="v-row2"><span data-d-tier></span><span class="v-meta" data-d-meta></span><span class="v-chip" data-sample hidden>Sample data</span></div>
         <h1 data-d-title></h1>
         <p class="v-verdict" data-d-verdict></p>
       </header>
-      <div class="grid">
-        <div class="col-main v-dmain">
-          <section aria-labelledby="s-what"><h2 class="lbl" id="s-what">What's happening</h2><p class="v-summary" data-d-summary></p><p class="mute v-small" data-d-summary-src></p></section>
-          <section aria-labelledby="s-fix"><h2 class="lbl" id="s-fix">How to fix it</h2><p class="v-fixstatus" data-d-fixstatus></p><ol class="v-steps" data-d-steps></ol></section>
-          <section aria-labelledby="s-ver"><h2 class="lbl" id="s-ver">Affected versions</h2>
-            <div class="v-table-wrap"><table class="v-table"><thead><tr><th scope="col">Branch</th><th scope="col">Affected</th><th scope="col">Fixed in</th></tr></thead><tbody data-d-versions></tbody></table></div></section>
-          <section aria-labelledby="s-time"><h2 class="lbl" id="s-time">Evidence timeline</h2><ol class="v-timeline" data-d-timeline></ol><p class="mute v-small" data-d-speed></p></section>
-          <section aria-labelledby="s-rel"><h2 class="lbl" id="s-rel">Elsewhere on Cyber Live</h2><div class="v-related" data-d-related></div></section>
+      <div class="v-cols2">
+        <div class="v-dmain">
+          <section aria-labelledby="s-what"><h2 class="v-h2" id="s-what">What's happening</h2><p class="v-summary" data-d-summary></p><p class="v-small" data-d-summary-src></p></section>
+          <section aria-labelledby="s-fix"><h2 class="v-h2" id="s-fix">How to fix it</h2><ol class="v-steps" data-d-steps></ol></section>
+          <section aria-labelledby="s-ver"><h2 class="v-h2" id="s-ver">Affected versions</h2>
+            <div class="v-table-wrap"><table class="v-table"><thead><tr><th scope="col">BRANCH</th><th scope="col">AFFECTED</th><th scope="col">FIXED IN</th></tr></thead><tbody data-d-versions></tbody></table></div></section>
+          <section aria-labelledby="s-time"><h2 class="v-h2" id="s-time">Evidence timeline</h2><ol class="v-timeline" data-d-timeline></ol><p class="v-small speed" data-d-speed></p></section>
+          <section aria-labelledby="s-rel"><h2 class="v-h2" id="s-rel">Elsewhere on Cyber Live</h2><div class="v-related" data-d-related></div></section>
         </div>
-        <aside class="col-side v-dside">
-          <section class="panel v-facts" aria-labelledby="s-facts"><h2 class="lbl" id="s-facts">Key facts</h2><dl data-d-facts></dl></section>
-          <section class="panel v-watch" aria-labelledby="s-watch"><h2 class="lbl" id="s-watch">Your watchlist</h2><p class="h v-watch-big" data-d-watch></p><p class="v-small" data-d-watch-sub></p></section>
+        <aside class="v-dside">
+          <section class="v-facts" aria-labelledby="s-facts"><h2 class="v-h2" id="s-facts">Key facts</h2><dl data-d-facts></dl></section>
+          <section class="v-watch" aria-labelledby="s-watch"><h2 class="v-h2" id="s-watch">Your watchlist</h2><p class="v-watch-big" data-d-watch></p><p data-d-watch-sub></p></section>
           <div class="v-actions">
-            <button type="button" class="v-btn primary" disabled>Share to Teams or Slack <span class="lbl">Soon</span></button>
-            <button type="button" class="v-btn" disabled>Copy client brief <span class="lbl">Soon</span></button>
-            <button type="button" class="v-btn" disabled>Mark handled <span class="lbl">Soon</span></button>
+            <button type="button" class="v-btn primary">Share to Teams or Slack</button>
+            <button type="button" class="v-btn">Copy client brief</button>
+            <button type="button" class="v-btn">Mark handled</button>
           </div>
-          <section class="panel v-sources" aria-labelledby="s-src"><h2 class="lbl" id="s-src">Sources</h2><ul data-d-sources></ul><p class="mute v-small">Outside sources open in a new tab.</p></section>
+          <section class="v-sources" aria-labelledby="s-src"><h2 class="v-h2" id="s-src">Sources</h2><ul data-d-sources></ul><p class="v-small">Outside sources open in a new tab.</p></section>
         </aside>
       </div>
     </article>

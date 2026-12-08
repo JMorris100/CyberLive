@@ -42,47 +42,16 @@
   </div>
 </header>
 <main id="main">
-  <div id="vulns" data-view="board">
-    <div class="head">
-      <div>
-        <div class="row"><span class="lbl">Vulnerabilities</span><span class="chip" data-sample hidden>Sample data</span></div>
-        <h1>Exploited now</h1>
-        <p class="mute v-sub" data-counts>Loading…</p>
-      </div>
-      <p class="mute mono" style="margin:0;font-size:12px">Updated <span data-updated>–</span></p>
+  <div id="vulns" class="v-wrap" data-view="board">
+    <div class="v-top">
+      <div class="v-titlerow"><h1>Exploited now</h1><span class="v-chip" data-sample hidden>Sample data</span></div>
+      <span class="v-meta" data-counts>Loading…</span>
     </div>
-    <div class="grid">
-      <div class="col-main">
-        <div class="v-filters" role="group" aria-label="Filter by tier">
-          <button type="button" class="v-filter" data-tier="all" aria-pressed="true">All</button>
-          <button type="button" class="v-filter" data-tier="act" aria-pressed="false">Act now</button>
-          <button type="button" class="v-filter" data-tier="likely" aria-pressed="false">Likely next</button>
-          <button type="button" class="v-filter" data-tier="watch" aria-pressed="false">Watch</button>
-          <label class="v-toggle"><input type="checkbox" data-exposed> Internet-facing only</label>
-        </div>
-        <section class="panel v-board" aria-labelledby="board-h">
-          <h2 class="sr" id="board-h">Ranked vulnerabilities</h2>
-          <div class="v-cols lbl" aria-hidden="true"><span>Tier</span><span>Vulnerability</span><span>Why it ranks here</span><span>Fix</span><span class="r">Seen</span></div>
-          <ul class="v-list" id="v-list"></ul>
-        </section>
-      </div>
-      <div class="col-side v-side">
-        <section class="panel v-pt" aria-labelledby="pt-h">
-          <h2 class="lbl" id="pt-h" style="margin:0">Patch Tuesday</h2>
-          <p class="h v-pt-month" data-pt-month>–</p>
-          <dl class="v-pt-stats">
-            <div><dt class="mute">Zero-days</dt><dd data-pt-zero>–</dd></div>
-            <div><dt class="mute">Exploited</dt><dd data-pt-exploited>–</dd></div>
-            <div><dt class="mute">Total CVEs</dt><dd data-pt-total>–</dd></div>
-          </dl>
-          <p class="mute" data-pt-note style="margin:0;font-size:13px"></p>
-        </section>
-        <aside class="panel feed" aria-labelledby="feed-h">
-          <div class="row" style="gap:8px"><span class="dot live" aria-hidden="true"></span><h2 class="lbl" id="feed-h" style="margin:0;color:var(--ink)">Live · Vulnerabilities</h2></div>
-          <ul id="feed-list" style="margin-top:12px"></ul>
-        </aside>
-      </div>
-    </div>
+    <section class="v-board" aria-labelledby="board-h">
+      <h2 class="sr" id="board-h">Ranked vulnerabilities</h2>
+      <div class="v-cols" aria-hidden="true"><span>TIER</span><span>VULNERABILITY</span><span>WHY IT RANKS HERE</span><span>FIX</span><span class="r">SEEN</span></div>
+      <ul class="v-list" id="v-list"></ul>
+    </section>
   </div>
 </main>
 </body>
