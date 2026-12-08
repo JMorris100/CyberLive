@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mode="kinetic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Live · Coming 2027</title>
+<meta name="description" content="Cyber Live: live cyber threat intelligence for security teams. Coming 2027.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="Cyber Live · Coming 2027">
+<meta property="og:description" content="Live cyber threat intelligence for security teams. Coming 2027.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: minimal but loud: big type, black and white, one red.
+   IDEA: the logo's flash is the heartbeat; on every flash a new threat word takes the screen.
+   PICTURE: one giant cycling word, the four pillars (News, Vulnerabilities, Trends, Ransomware), each with a short line; red dot on the critical ones (Vulnerabilities, Ransomware). Each flash sends a ring burst from the corner logo; the word changes as it lands.
+   COLOUR and TYPE: #0B0B0B / #F4F4F2, red #E5242B for the i and critical words. Space Grotesk + Inter.
+   LAYOUT: logo top-left, word centre, Coming 2027 and email along the bottom. Follows the visitor's light or dark setting. */
+:root{--dim:.22;--bg:#0B0B0B;--ink:#F4F4F2;--rgb:244,244,242;--red:#E5242B;--beat:3.6s;color-scheme:dark}
+:root[data-theme=light]{--dim:.34;--bg:#F4F4F2;--ink:#0B0B0B;--rgb:11,11,11;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.view{display:none;position:fixed;inset:0;z-index:1}
+#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* the logo, flashing as on the live site */
+.lockup{display:flex;align-items:center;gap:.24em;font-size:var(--ls,64px)}
+.mark{height:1.25em;width:auto;flex:none;overflow:visible}
+.arc{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;opacity:var(--dim);animation:flash var(--beat) cubic-bezier(.3,0,.2,1) infinite}
+.a2{animation-delay:.18s}.a3{animation-delay:.36s}
+@keyframes flash{0%,4%{opacity:var(--dim);filter:none}9%{opacity:1;filter:drop-shadow(0 0 6px rgba(var(--rgb),.6))}22%{opacity:.85}48%,100%{opacity:var(--dim);filter:none}}
+.dot,.ping{fill:var(--ink)}
+.ping{transform-origin:80px 80px;animation:ping var(--beat) cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}30%,100%{transform:scale(3);opacity:0}}
+.word{margin:0;font:500 1em/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.i{position:relative;display:inline-block}
+.tittle{position:absolute;left:50%;top:.15em;width:.14em;height:.14em;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.mail a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--rgb),.4);padding:10px 0 2px}
+.mail a:hover,.mail a:focus-visible{border-color:var(--ink);outline:none}
+.mute{color:rgba(var(--rgb),.55)}
+.small{font-size:13px}
+
+/* A: kinetic */
+#kinetic{display:none;padding:clamp(20px,4vw,56px)}
+[data-mode=kinetic] #kinetic{display:grid;grid-template-rows:auto 1fr auto}
+#kinetic .lockup{--ls:clamp(26px,3vw,36px)}
+.big{align-self:center;margin:0;font:700 clamp(56px,15vw,240px)/.92 "Space Grotesk",Inter,sans-serif;letter-spacing:-.055em}
+.big .w{display:block;white-space:nowrap;transition:opacity .18s,transform .18s,filter .18s}
+.big .w.out,.big .w.out+.sub{opacity:0;transform:translateY(.08em);filter:blur(6px)}
+.big .w.hot::after{content:"";display:inline-block;width:.14em;height:.14em;margin-left:.06em;border-radius:50%;background:var(--red)}
+.big .sub{display:block;transition:opacity .18s;margin-top:.32em;font:500 clamp(18px,2.2vw,30px)/1.25 Inter,sans-serif;letter-spacing:-.01em;color:rgba(var(--rgb),.6)}
+.foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;font-size:clamp(16px,1.5vw,19px)}
+.foot b{font:500 clamp(22px,2.6vw,32px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+
+
+[data-theme=light] .arc{filter:none!important}
+@media (max-width:600px){.foot{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.arc,.ping{animation:none}.arc{opacity:1}.ping{display:none}}
+</style>
+</head>
+<body>
+<template id="logo">
+  <div class="lockup">
+    <svg class="mark" viewBox="6 6 128 148" role="img" aria-label="Cyber Live logo">
+      <path class="arc a1" d="M96.97 63.03 A24 24 0 1 0 96.97 96.97"/>
+      <path class="arc a2" d="M112.53 47.47 A46 46 0 1 0 112.53 112.53"/>
+      <path class="arc a3" d="M128.08 31.92 A68 68 0 1 0 128.08 128.08"/>
+      <circle class="ping" cx="80" cy="80" r="9"/>
+      <circle class="dot" cx="80" cy="80" r="9"/>
+    </svg>
+    <h1 class="word" aria-label="cyber live">cyber l<span class="i">ı<span class="tittle"></span></span>ve</h1>
+  </div>
+</template>
+
+<canvas id="burst" aria-hidden="true"></canvas>
+<section class="view" id="kinetic">
+  <div data-logo></div>
+  <h2 class="big"><span class="w" id="kw">News</span><span class="sub" id="ks">The stories that matter, as they break.</span></h2>
+  <div class="foot"><b>Coming 2027</b><span class="mail"><a href="mailto:informed@cyber.live">informed@cyber.live</a></span></div>
+</section>
+
+<script>
+{
+  const root = document.documentElement, $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BEAT = 3600;
+  document.querySelectorAll('[data-logo]').forEach(h => h.replaceWith($('#logo').content.cloneNode(true)));
+
+  /* follow the visitor's light or dark setting */
+  const scheme = matchMedia('(prefers-color-scheme: light)');
+  const theme = () => { root.dataset.theme = scheme.matches ? 'light' : 'dark'; };
+  scheme.addEventListener('change', theme); theme();
+
+  /* one pillar per flash: [word, critical (red dot), line under it] */
+  const WORDS = [
+    ['News', 0, 'The stories that matter, as they break.'],
+    ['Vulnerabilities', 1, 'What attackers are exploiting right now.'],
+    ['Trends', 0, 'What is rising this week, and where.'],
+    ['Ransomware', 1, 'Victims and groups, tracked live.'],
+  ];
+  let wi = 0;
+  const kw = $('#kw'), ks = $('#ks');
+  const fit = () => { // shrink a long word (Vulnerabilities) so it fits the screen
+    kw.style.fontSize = '';
+    const over = kw.scrollWidth / kw.clientWidth;
+    if (over > 1) kw.style.fontSize = (1 / over).toFixed(3) + 'em';
+  };
+  const nextWord = () => {
+    kw.classList.add('out');
+    setTimeout(() => {
+      wi = (wi + 1) % WORDS.length;
+      kw.textContent = WORDS[wi][0]; kw.classList.toggle('hot', !!WORDS[wi][1]);
+      ks.textContent = WORDS[wi][2]; fit();
+      kw.classList.remove('out');
+    }, 180);
+  };
+  /* burst: every flash sends rings out from the corner logo; the word changes as the burst reaches it */
+  const cv = $('#burst'), cx = cv.getContext('2d');
+  const SPEED = .9; // px per ms
+  let W, H, o = {x: 0, y: 0, r: 20}, rgb = '244,244,242', bursts = [];
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const m = $('.mark').getBoundingClientRect();
+    o = {x: m.left + m.height * 74 / 148, y: m.top + m.height / 2, r: m.height / 2};
+    rgb = getComputedStyle(root).getPropertyValue('--rgb').trim();
+  };
+  const reach = () => { // distance from the logo to the word's first letter
+    const r = kw.getBoundingClientRect();
+    return Math.hypot(Math.max(0, r.left - o.x), Math.max(0, r.top + r.height * .3 - o.y));
+  };
+  const fire = now => {
+    const hot = !!WORDS[(wi + 1) % WORDS.length][1];
+    bursts.push({t: now, hot});
+    setTimeout(nextWord, Math.max(0, reach() / SPEED - 120));
+  };
+  const draw = now => {
+    cx.clearRect(0, 0, W, H);
+    const maxR = Math.hypot(W, H);
+    bursts = bursts.filter(b => (now - b.t) * SPEED < maxR + 400);
+    for (const b of bursts) {
+      for (let k = 0; k < 3; k++) {
+        const r = o.r * .9 + (now - b.t - k * 140) * SPEED;
+        if (r < o.r) continue;
+        const fade = Math.max(0, 1 - r / maxR);
+        const a = (k === 0 ? .75 : .35) * fade;
+        cx.lineWidth = k === 0 ? 2 : 1;
+        cx.strokeStyle = b.hot && k === 0 ? `rgba(229,36,43,${Math.min(1, a * 1.6)})` : `rgba(${rgb},${a})`;
+        cx.beginPath(); cx.arc(o.x, o.y, r, 0, Math.PI * 2); cx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+  addEventListener('resize', () => { size(); fit(); });
+  scheme.addEventListener('change', () => setTimeout(size, 0));
+  size(); fit(); document.fonts && document.fonts.ready.then(() => { size(); fit(); });
+
+  if (!reduce) {
+    /* restart the logo flash so bursts leave as the rings light */
+    document.querySelectorAll('.arc,.ping').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    const t0 = performance.now();
+    setTimeout(() => fire(performance.now()), 300);
+    setInterval(() => fire(performance.now()), BEAT);
+    requestAnimationFrame(draw);
+  }
+}
+</script>
+</body>
+</html>

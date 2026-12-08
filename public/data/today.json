@@ -1,0 +1,49 @@
+{
+  "sample": true,
+  "note": "Sample data for layout only. Each pillar will publish its own top items here once its feed is built.",
+  "updated": "2026-12-08T08:15:00Z",
+  "pillars": {
+    "news": {
+      "metric": "38", "caption": "story clusters today, from 412 articles",
+      "items": [
+        {"title": "Retailer confirms customer data theft after supplier breach", "summary": "Now covered by 14 sources. Two other retailers use the same supplier.", "priority": "watch", "score": 70},
+        {"title": "NCSC warns of sustained exploitation of edge devices", "summary": "Advisory links the activity to the VPN gateway flaw now in KEV.", "priority": "watch", "score": 62},
+        {"title": "Police take down a phishing-as-a-service platform", "summary": "Kit had been used against UK banks and councils.", "priority": "info", "score": 40}
+      ]
+    },
+    "vulnerabilities": {
+      "metric": "4", "caption": "exploited now and new to KEV this week", "hot": true,
+      "items": [
+        {"title": "Edge VPN gateway auth bypass", "summary": "In CISA KEV and exploited at scale. EPSS 0.94. Patch available.", "priority": "act", "score": 98},
+        {"title": "File transfer server remote code execution", "summary": "Public exploit and in-the-wild use. Patch available.", "priority": "act", "score": 91},
+        {"title": "Browser zero-day fixed in stable channel", "summary": "Auto-updating; check managed fleets.", "priority": "watch", "score": 60}
+      ]
+    },
+    "ransomware": {
+      "metric": "27", "caption": "victims posted in 24 hours, 3 in the UK",
+      "items": [
+        {"title": "UK manufacturer listed by a top-five group", "summary": "Posted overnight. Same initial access as the VPN flaw.", "priority": "act", "score": 88},
+        {"title": "Healthcare victims up for a second week", "summary": "Mostly Europe and North America.", "priority": "watch", "score": 55},
+        {"title": "New leak site observed", "summary": "No victims posted yet.", "priority": "info", "score": 30}
+      ]
+    },
+    "trends": {
+      "metric": "+62%", "caption": "rise in attacks on education this week",
+      "items": [
+        {"title": "Education moves to the second most-hit sector", "summary": "Driven by one group.", "priority": "watch", "score": 50},
+        {"title": "One group accounts for 31% of posts", "summary": "Up from 12% last month.", "priority": "info", "score": 45},
+        {"title": "VPN appliances are the most exploited product class", "summary": "Third week running.", "priority": "info", "score": 40}
+      ]
+    }
+  },
+  "feed": [
+    {"time": "08:14", "pillar": "vulnerabilities", "text": "CVE added to CISA KEV: edge VPN gateway", "hot": true},
+    {"time": "08:09", "pillar": "ransomware", "text": "New victim: UK logistics firm", "hot": true},
+    {"time": "08:02", "pillar": "news", "text": "Cluster grew to 14 sources: retailer breach"},
+    {"time": "07:51", "pillar": "vulnerabilities", "text": "EPSS jumped 0.12 to 0.71 for a CMS plugin flaw"},
+    {"time": "07:40", "pillar": "ransomware", "text": "Group claims a second council this month"},
+    {"time": "07:28", "pillar": "news", "text": "Vendor statement published on supply chain incident"},
+    {"time": "07:15", "pillar": "trends", "text": "Healthcare crosses its weekly average"},
+    {"time": "07:02", "pillar": "vulnerabilities", "text": "Proof of concept published for mail server bug"}
+  ]
+}

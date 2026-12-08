@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cyber Live · Ransomware</title>
+<meta name="description" content="Victims and groups by sector and country, with a UK angle.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body data-pillar="ransomware">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Cyber Live, today">
+    <svg viewBox="6 6 128 148" aria-hidden="true"><path class="arc" d="M96.97 63.03 A24 24 0 1 0 96.97 96.97"/><path class="arc" d="M112.53 47.47 A46 46 0 1 0 112.53 112.53" opacity=".55"/><path class="arc" d="M128.08 31.92 A68 68 0 1 0 128.08 128.08" opacity=".3"/><circle class="dot" cx="80" cy="80" r="10"/></svg>
+    <span class="word">cyber l<span class="i">ı<span class="tittle"></span></span>ve</span>
+  </a>
+  <nav aria-label="Pillars">
+    <ul class="tabs">
+      <li><a href="/">Today</a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="/news/">News</a></li>
+      <li><a href="/vulnerabilities/">Vulnerabilities</a></li>
+      <li><a href="/ransomware/" aria-current="page">Ransomware</a></li>
+      <li><a href="/trends/">Trends</a></li>
+    </ul>
+  </nav>
+  <div class="menu">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list">Account <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ul class="menu-list" id="menu-list" hidden>
+      <li>Notifications <span class="lbl">Soon</span></li>
+      <li>Sign in <span class="lbl">Soon</span></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+  <div id="today">
+    <div class="head">
+      <div>
+        <div class="row"><span class="lbl">Ransomware</span><span class="chip">Being built</span><span class="chip" data-sample hidden>Sample data</span></div>
+        <h1>Victims and groups by sector and country, with a UK angle.</h1>
+      </div>
+      <p class="mute" data-status style="margin:0">Loading…</p>
+    </div>
+    <div class="grid">
+      <div class="col-main">
+        <div class="cards" id="cards"></div>
+      </div>
+      <aside class="col-side panel feed" aria-labelledby="feed-h">
+        <div class="row" style="gap:8px"><span class="dot live" aria-hidden="true"></span><h2 class="lbl" id="feed-h" style="margin:0;color:var(--ink)">Live · Ransomware</h2></div>
+        <ul id="feed-list" style="margin-top:12px"></ul>
+      </aside>
+    </div>
+  </div>
+</main>
+</body>
+</html>
