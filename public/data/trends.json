@@ -1,0 +1,405 @@
+{
+ "sample": true,
+ "note": "Templated sample data for layout only.",
+ "updated": "2026-12-12T20:26:00Z",
+ "week": "8 to 14 Dec 2026",
+ "noiseFloor": 5,
+ "signals": [
+  {
+   "big": "+62%",
+   "hot": true,
+   "pillar": "vulnerabilities",
+   "text": "Exploitation of edge and VPN devices is up 62% on the 4-week average. Three of this week's KEV additions are edge devices.",
+   "region": "global"
+  },
+  {
+   "big": "\u00d72",
+   "hot": true,
+   "pillar": "ransomware",
+   "text": "UK manufacturing victims doubled: 8 this week against an average of 4. Two groups account for most of them.",
+   "region": "uk"
+  },
+  {
+   "big": "+140%",
+   "hot": false,
+   "pillar": "ransomware",
+   "text": "Group G posted 12 victims this week after a quiet month. It is mainly hitting construction firms.",
+   "region": "global"
+  },
+  {
+   "big": "+45%",
+   "hot": false,
+   "pillar": "news",
+   "text": "Supply chain breach stories are rising, led by the retail supplier breach now covered by 14 sources.",
+   "region": "uk"
+  },
+  {
+   "big": "\u221230%",
+   "hot": false,
+   "pillar": "news",
+   "text": "Phishing kit stories fell after this week's takedown of a phishing-as-a-service platform.",
+   "region": "global"
+  }
+ ],
+ "panels": {
+  "sectors": {
+   "title": "Sectors targeted",
+   "pillar": "ransomware",
+   "rows": [
+    {
+     "name": "Manufacturing",
+     "week": 31,
+     "avg": 22,
+     "uk": {
+      "week": 8,
+      "avg": 4
+     }
+    },
+    {
+     "name": "Construction",
+     "week": 19,
+     "avg": 11,
+     "uk": {
+      "week": 3,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Healthcare",
+     "week": 14,
+     "avg": 15,
+     "uk": {
+      "week": 2,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Retail",
+     "week": 13,
+     "avg": 10,
+     "uk": {
+      "week": 4,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Professional services",
+     "week": 12,
+     "avg": 13,
+     "uk": {
+      "week": 3,
+      "avg": 3
+     }
+    },
+    {
+     "name": "Education",
+     "week": 9,
+     "avg": 6,
+     "uk": {
+      "week": 3,
+      "avg": 1
+     }
+    },
+    {
+     "name": "Logistics",
+     "week": 8,
+     "avg": 7,
+     "uk": {
+      "week": 2,
+      "avg": 1
+     }
+    },
+    {
+     "name": "Finance",
+     "week": 5,
+     "avg": 6,
+     "uk": {
+      "week": 1,
+      "avg": 1
+     }
+    }
+   ]
+  },
+  "groups": {
+   "title": "Ransomware groups",
+   "pillar": "ransomware",
+   "rows": [
+    {
+     "name": "Group A",
+     "week": 30,
+     "avg": 27,
+     "uk": {
+      "week": 4,
+      "avg": 4
+     }
+    },
+    {
+     "name": "Group B",
+     "week": 22,
+     "avg": 16,
+     "uk": {
+      "week": 3,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Group D",
+     "week": 17,
+     "avg": 11,
+     "uk": {
+      "week": 5,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Group C",
+     "week": 14,
+     "avg": 15,
+     "uk": {
+      "week": 1,
+      "avg": 1
+     }
+    },
+    {
+     "name": "Group G",
+     "week": 12,
+     "avg": 5,
+     "uk": {
+      "week": 2,
+      "avg": 0
+     }
+    },
+    {
+     "name": "Group E",
+     "week": 8,
+     "avg": 8,
+     "uk": {
+      "week": 1,
+      "avg": 1
+     }
+    },
+    {
+     "name": "Group F",
+     "week": 5,
+     "avg": 6,
+     "uk": {
+      "week": 0,
+      "avg": 1
+     }
+    }
+   ]
+  },
+  "products": {
+   "title": "Exploited products",
+   "pillar": "vulnerabilities",
+   "rows": [
+    {
+     "name": "Edge and VPN",
+     "week": 21,
+     "avg": 13,
+     "uk": {
+      "week": 9,
+      "avg": 5
+     }
+    },
+    {
+     "name": "Remote access and RMM",
+     "week": 11,
+     "avg": 8,
+     "uk": {
+      "week": 4,
+      "avg": 3
+     }
+    },
+    {
+     "name": "File transfer",
+     "week": 9,
+     "avg": 5,
+     "uk": {
+      "week": 3,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Email and collaboration",
+     "week": 6,
+     "avg": 6,
+     "uk": {
+      "week": 2,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Web app and CMS",
+     "week": 5,
+     "avg": 6,
+     "uk": {
+      "week": 2,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Browser",
+     "week": 4,
+     "avg": 3,
+     "uk": {
+      "week": 1,
+      "avg": 1
+     }
+    },
+    {
+     "name": "Backup",
+     "week": 3,
+     "avg": 2,
+     "uk": {
+      "week": 1,
+      "avg": 1
+     }
+    }
+   ]
+  },
+  "countries": {
+   "title": "Countries hit",
+   "pillar": "ransomware",
+   "rows": [
+    {
+     "name": "United States",
+     "week": 64,
+     "avg": 58,
+     "uk": {
+      "week": 0,
+      "avg": 0
+     }
+    },
+    {
+     "name": "United Kingdom",
+     "week": 16,
+     "avg": 10,
+     "uk": {
+      "week": 16,
+      "avg": 10
+     }
+    },
+    {
+     "name": "Germany",
+     "week": 11,
+     "avg": 10,
+     "uk": {
+      "week": 0,
+      "avg": 0
+     }
+    },
+    {
+     "name": "Canada",
+     "week": 9,
+     "avg": 8,
+     "uk": {
+      "week": 0,
+      "avg": 0
+     }
+    },
+    {
+     "name": "France",
+     "week": 8,
+     "avg": 9,
+     "uk": {
+      "week": 0,
+      "avg": 0
+     }
+    },
+    {
+     "name": "Italy",
+     "week": 7,
+     "avg": 6,
+     "uk": {
+      "week": 0,
+      "avg": 0
+     }
+    },
+    {
+     "name": "Australia",
+     "week": 6,
+     "avg": 5,
+     "uk": {
+      "week": 0,
+      "avg": 0
+     }
+    }
+   ]
+  },
+  "topics": {
+   "title": "News topics",
+   "pillar": "news",
+   "rows": [
+    {
+     "name": "Supply chain breach",
+     "week": 29,
+     "avg": 20,
+     "uk": {
+      "week": 12,
+      "avg": 7
+     }
+    },
+    {
+     "name": "Edge device attacks",
+     "week": 26,
+     "avg": 15,
+     "uk": {
+      "week": 9,
+      "avg": 5
+     }
+    },
+    {
+     "name": "Ransomware",
+     "week": 41,
+     "avg": 38,
+     "uk": {
+      "week": 11,
+      "avg": 10
+     }
+    },
+    {
+     "name": "Nation-state",
+     "week": 13,
+     "avg": 12,
+     "uk": {
+      "week": 2,
+      "avg": 2
+     }
+    },
+    {
+     "name": "AI-enabled attacks",
+     "week": 11,
+     "avg": 8,
+     "uk": {
+      "week": 3,
+      "avg": 2
+     }
+    },
+    {
+     "name": "Phishing and fraud",
+     "week": 14,
+     "avg": 20,
+     "uk": {
+      "week": 5,
+      "avg": 7
+     }
+    },
+    {
+     "name": "Regulation",
+     "week": 7,
+     "avg": 6,
+     "uk": {
+      "week": 5,
+      "avg": 3
+     }
+    }
+   ]
+  }
+ },
+ "brief": [
+  "Edge devices are this week's story. Exploitation is up 62%, NCSC and CISA have both issued warnings, and three new KEV entries are VPN or gateway products. If you run one, check it first.",
+  "Ransomware claims rose 16% overall, and UK manufacturing doubled. Group G is back after a quiet month.",
+  "Supply chain breaches are the fastest-rising news topic, driven by one retail supplier with several UK customers."
+ ]
+}

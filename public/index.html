@@ -7,62 +7,46 @@
 <title>Cyber Live · Today</title>
 <meta name="description" content="Today's highest priority cyber threats across news, vulnerabilities, ransomware and trends.">
 <meta name="theme-color" content="#0B0B0B">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('cl-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css">
 <script src="/assets/app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="brand" href="/" aria-label="Cyber Live, today">
-    <svg viewBox="6 6 128 148" aria-hidden="true"><path class="arc" d="M96.97 63.03 A24 24 0 1 0 96.97 96.97"/><path class="arc" d="M112.53 47.47 A46 46 0 1 0 112.53 112.53" opacity=".55"/><path class="arc" d="M128.08 31.92 A68 68 0 1 0 128.08 128.08" opacity=".3"/><circle class="dot" cx="80" cy="80" r="10"/></svg>
-    <span class="word">cyber l<span class="i">ı<span class="tittle"></span></span>ve</span>
-  </a>
-  <nav aria-label="Pillars">
-    <ul class="tabs">
-      <li><a href="/" aria-current="page">Today</a></li>
-      <li class="sep" aria-hidden="true"></li>
-      <li><a href="/news/">News</a></li>
-      <li><a href="/vulnerabilities/">Vulnerabilities</a></li>
-      <li><a href="/ransomware/">Ransomware</a></li>
-      <li><a href="/trends/">Trends</a></li>
-    </ul>
-  </nav>
-  <div class="menu">
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list">Account <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <ul class="menu-list" id="menu-list" hidden>
-      <li>Notifications <span class="lbl">Soon</span></li>
-      <li>Sign in <span class="lbl">Soon</span></li>
-    </ul>
-  </div>
-</header>
+<header data-shell class="top"></header>
 <main id="main">
-  <div id="today">
-    <div class="head">
-      <div>
-        <div class="row"><span class="lbl" id="date"></span><span class="chip" data-sample hidden>Sample data</span></div>
-        <h1 data-headline>Today</h1>
-      </div>
-      <p class="mute" data-status style="margin:0">Loading…</p>
-    </div>
-    <div class="grid">
-      <div class="col-main">
-        <section class="panel brief" aria-labelledby="brief-h">
-          <div class="row" style="justify-content:space-between"><h2 class="lbl" id="brief-h" style="margin:0">Highest priority across every pillar</h2><span class="mono" style="font-size:12px;opacity:.66">Updated <span data-updated>–</span></span></div>
-          <ol id="brief-list"></ol>
-        </section>
-        <div class="cards" id="cards"></div>
-      </div>
-      <aside class="col-side panel feed" aria-labelledby="feed-h">
-        <div class="row" style="justify-content:space-between"><span class="row" style="gap:8px"><span class="dot live" aria-hidden="true"></span><h2 class="lbl" id="feed-h" style="margin:0;color:var(--ink)">Live</h2></span><span class="lbl">All pillars</span></div>
-        <ul id="feed-list" style="margin-top:12px"></ul>
-      </aside>
-    </div>
+<section class="hero">
+  <div class="hero-text">
+    <div class="row"><span class="lbl"><span id="date"></span></span><span class="chip" data-sample hidden>Sample data</span></div>
+    <h1><span data-headline>Today</span></h1>
+    <p class="lede">The highest priority items across News, Vulnerabilities, Ransomware and Trends, ranked for you.</p>
   </div>
-</main>
+  <div class="hero-meta"><span class="row" style="gap:8px"><span class="dot live" aria-hidden="true"></span><span class="lbl" style="color:var(--ink)">Live</span></span><span class="mono mute" style="font-size:12px" data-status>Loading…</span></div>
+</section>
+<div id="today" class="grid">
+  <div class="col-main">
+    <section class="panel invert brief" aria-labelledby="brief-h">
+      <div class="panel-head"><h2 class="lbl" id="brief-h">Read this first · updated <span data-updated>–</span></h2><div id="brief-f"></div></div>
+      <ol id="brief-list"></ol>
+    </section>
+    <section aria-labelledby="cards-h">
+      <div class="panel-head"><h2 class="lbl" id="cards-h" style="color:var(--ink)">By pillar</h2><div id="cards-f"></div></div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+  <aside class="col-side">
+    <section class="panel feed" aria-labelledby="feed-h">
+      <div class="panel-head"><h2 class="lbl" id="feed-h">Live feed</h2></div>
+      <div id="feed-f" style="margin-bottom:6px"></div>
+      <ul class="list" id="feed-list"></ul>
+    </section>
+  </aside>
+</div>
 <script>document.getElementById('date').textContent = new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'});</script>
+</main>
 </body>
 </html>

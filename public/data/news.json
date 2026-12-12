@@ -1,0 +1,675 @@
+{
+ "sample": true,
+ "note": "Templated sample stories for layout only. Company names are placeholders.",
+ "updated": "2026-12-12T20:25:00Z",
+ "articlesToday": 412,
+ "dashboards": [
+  {
+   "name": "All stories",
+   "filters": {}
+  },
+  {
+   "name": "UK only",
+   "filters": {
+    "region": "UK"
+   }
+  },
+  {
+   "name": "Act now",
+   "filters": {
+    "hot": true
+   }
+  },
+  {
+   "name": "Ransomware and breaches",
+   "filters": {
+    "topic": [
+     "Ransomware",
+     "Data breach"
+    ]
+   }
+  },
+  {
+   "name": "Public sector",
+   "filters": {
+    "sector": "Public sector"
+   }
+  }
+ ],
+ "tiers": [
+  [
+   "Official",
+   "Government, regulators, the victim. Confirms a story."
+  ],
+  [
+   "Vendor",
+   "The affected vendor's own advisory."
+  ],
+  [
+   "Researcher",
+   "Named security researchers and threat intel teams."
+  ],
+  [
+   "Press",
+   "Trusted news outlets."
+  ],
+  [
+   "Social",
+   "Signal only. Never confirms a story on its own."
+  ]
+ ],
+ "stories": [
+  {
+   "id": "n1",
+   "status": "Breaking",
+   "topic": "Vulnerability",
+   "region": "Global",
+   "sectors": [
+    "Cross-sector"
+   ],
+   "hot": true,
+   "updated": "2026-12-12T20:18:00Z",
+   "sources": 22,
+   "title": "Mass exploitation of Vendor A edge VPN flaw spreads to second ransomware group",
+   "summary": "Attacks on the Vendor A VPN login bypass have widened. A second ransomware group is now using it, and scanning has doubled since yesterday.",
+   "ai": [
+    [
+     "Attackers are using a login bypass in Vendor A's edge VPN gateway to get VPN sessions without a password.",
+     1
+    ],
+    [
+     "CISA added it to KEV on 3 Dec and flagged ransomware use on 5 Dec.",
+     2
+    ],
+    [
+     "Researchers now link a second ransomware group to the attacks.",
+     3
+    ]
+   ],
+   "timeline": [
+    [
+     "20:18",
+     "Second ransomware group linked",
+     true
+    ],
+    [
+     "14:02",
+     "Scanning doubles in 24 hours",
+     false
+    ],
+    [
+     "5 Dec",
+     "CISA flags ransomware use",
+     true
+    ],
+    [
+     "3 Dec",
+     "Added to CISA KEV",
+     true
+    ]
+   ],
+   "list": [
+    {
+     "name": "CISA",
+     "tier": "Official"
+    },
+    {
+     "name": "Vendor A advisory",
+     "tier": "Vendor"
+    },
+    {
+     "name": "Researcher blog",
+     "tier": "Researcher"
+    },
+    {
+     "name": "The Record",
+     "tier": "Press"
+    },
+    {
+     "name": "BleepingComputer",
+     "tier": "Press"
+    }
+   ],
+   "link": "vulnerabilities"
+  },
+  {
+   "id": "n2",
+   "status": "Developing",
+   "topic": "Data breach",
+   "region": "UK",
+   "sectors": [
+    "Retail"
+   ],
+   "hot": false,
+   "updated": "2026-12-12T19:45:00Z",
+   "sources": 14,
+   "title": "Retailer A confirms customer data theft after supplier breach",
+   "summary": "Names, addresses and order history taken through a shared supplier. Two other UK retailers use the same supplier and are investigating.",
+   "ai": [
+    [
+     "Retailer A told customers that names, addresses and order history were taken.",
+     1
+    ],
+    [
+     "The attackers got in through a third-party supplier that also serves two other UK retailers.",
+     2
+    ],
+    [
+     "The ICO has been notified.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "19:40",
+     "Two more retailers investigating",
+     false
+    ],
+    [
+     "11:15",
+     "Retailer A confirms theft",
+     false
+    ],
+    [
+     "10 Dec",
+     "First reports of outage",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "Retailer A statement",
+     "tier": "Official"
+    },
+    {
+     "name": "ICO",
+     "tier": "Official"
+    },
+    {
+     "name": "BBC News",
+     "tier": "Press"
+    },
+    {
+     "name": "Computer Weekly",
+     "tier": "Press"
+    }
+   ],
+   "link": "ransomware"
+  },
+  {
+   "id": "n3",
+   "status": "Confirmed",
+   "topic": "Advisory",
+   "region": "UK",
+   "sectors": [
+    "Public sector",
+    "Cross-sector"
+   ],
+   "hot": true,
+   "updated": "2026-12-12T18:20:00Z",
+   "sources": 9,
+   "title": "NCSC warns of sustained exploitation of edge devices",
+   "summary": "Advisory links current attacks to the VPN gateway flaw now in KEV and asks organisations to check for signs of compromise.",
+   "ai": [
+    [
+     "The NCSC says attackers are actively exploiting internet-facing edge devices in the UK.",
+     1
+    ],
+    [
+     "It links the activity to the Vendor A VPN flaw and gives detection steps.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "18:20",
+     "NCSC advisory published",
+     true
+    ],
+    [
+     "17:55",
+     "Joint guidance with partners",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "NCSC",
+     "tier": "Official"
+    },
+    {
+     "name": "CISA",
+     "tier": "Official"
+    },
+    {
+     "name": "The Register",
+     "tier": "Press"
+    }
+   ],
+   "link": "vulnerabilities"
+  },
+  {
+   "id": "n4",
+   "status": "Developing",
+   "topic": "Ransomware",
+   "region": "UK",
+   "sectors": [
+    "Logistics"
+   ],
+   "hot": true,
+   "updated": "2026-12-12T17:50:00Z",
+   "sources": 6,
+   "title": "UK logistics firm named on leak site, deliveries delayed",
+   "summary": "A ransomware group claims the attack. The company confirms an incident and says deliveries are running late in the north of England.",
+   "ai": [
+    [
+     "A ransomware group listed the firm on its leak site this morning.",
+     1
+    ],
+    [
+     "The company confirmed a cyber incident and delays to deliveries.",
+     2
+    ]
+   ],
+   "timeline": [
+    [
+     "17:50",
+     "Company confirms incident",
+     false
+    ],
+    [
+     "08:09",
+     "Named on leak site",
+     true
+    ]
+   ],
+   "list": [
+    {
+     "name": "Company statement",
+     "tier": "Official"
+    },
+    {
+     "name": "RansomLook",
+     "tier": "Researcher"
+    },
+    {
+     "name": "Sky News",
+     "tier": "Press"
+    }
+   ],
+   "link": "ransomware"
+  },
+  {
+   "id": "n5",
+   "status": "Confirmed",
+   "topic": "Law enforcement",
+   "region": "Europe",
+   "sectors": [
+    "Finance"
+   ],
+   "hot": false,
+   "updated": "2026-12-12T15:30:00Z",
+   "sources": 11,
+   "title": "Police take down a phishing-as-a-service platform",
+   "summary": "Europol-led operation seizes servers behind a kit used against UK banks and councils. Four arrests.",
+   "ai": [
+    [
+     "A Europol-led operation took down servers running a phishing kit sold as a service.",
+     1
+    ],
+    [
+     "The kit had been used against UK banks and local councils.",
+     2
+    ],
+    [
+     "Four people were arrested.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "15:30",
+     "Europol confirms four arrests",
+     false
+    ],
+    [
+     "09:00",
+     "Platform offline",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "Europol",
+     "tier": "Official"
+    },
+    {
+     "name": "NCA",
+     "tier": "Official"
+    },
+    {
+     "name": "The Record",
+     "tier": "Press"
+    }
+   ],
+   "link": null
+  },
+  {
+   "id": "n6",
+   "status": "Disputed",
+   "topic": "Data breach",
+   "region": "Global",
+   "sectors": [
+    "Technology"
+   ],
+   "hot": false,
+   "updated": "2026-12-12T14:10:00Z",
+   "sources": 5,
+   "title": "Claimed breach of Cloud provider B customer records disputed",
+   "summary": "A seller on a forum claims millions of records. The provider says the sample comes from an old, public dataset.",
+   "ai": [
+    [
+     "A forum seller claims to have customer records from Cloud provider B.",
+     1
+    ],
+    [
+     "The provider says the sample is from an old public dataset and finds no breach.",
+     2
+    ]
+   ],
+   "timeline": [
+    [
+     "14:10",
+     "Provider disputes claim",
+     false
+    ],
+    [
+     "06:40",
+     "Claim posted on forum",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "Provider statement",
+     "tier": "Official"
+    },
+    {
+     "name": "Forum post",
+     "tier": "Social"
+    },
+    {
+     "name": "Researcher thread",
+     "tier": "Social"
+    }
+   ],
+   "link": null
+  },
+  {
+   "id": "n7",
+   "status": "Developing",
+   "topic": "Nation-state",
+   "region": "Europe",
+   "sectors": [
+    "Energy"
+   ],
+   "hot": false,
+   "updated": "2026-12-12T11:50:00Z",
+   "sources": 8,
+   "title": "Espionage campaign targets European energy operators",
+   "summary": "Researchers tie spear-phishing against grid operators to a known state-backed group. No disruption reported.",
+   "ai": [
+    [
+     "Researchers describe a spear-phishing campaign against European grid operators.",
+     1
+    ],
+    [
+     "They tie it to a known state-backed group based on shared tooling.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "11:50",
+     "Second vendor confirms findings",
+     false
+    ],
+    [
+     "08:00",
+     "Research published",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "Security vendor report",
+     "tier": "Researcher"
+    },
+    {
+     "name": "ENISA",
+     "tier": "Official"
+    },
+    {
+     "name": "Reuters",
+     "tier": "Press"
+    }
+   ],
+   "link": "trends"
+  },
+  {
+   "id": "n8",
+   "status": "Confirmed",
+   "topic": "Policy",
+   "region": "UK",
+   "sectors": [
+    "Cross-sector"
+   ],
+   "hot": false,
+   "updated": "2026-12-12T08:50:00Z",
+   "sources": 7,
+   "title": "Cyber Security and Resilience Bill: new incident reporting rules set out",
+   "summary": "Covered firms will report significant incidents within 24 hours. Managed service providers come into scope.",
+   "ai": [
+    [
+     "The government set out incident reporting rules under the bill.",
+     1
+    ],
+    [
+     "Covered organisations must report significant incidents within 24 hours, and managed service providers are now in scope.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "08:50",
+     "Guidance published",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "GOV.UK",
+     "tier": "Official"
+    },
+    {
+     "name": "Computer Weekly",
+     "tier": "Press"
+    }
+   ],
+   "link": null
+  },
+  {
+   "id": "n9",
+   "status": "Quiet",
+   "topic": "Phishing and fraud",
+   "region": "UK",
+   "sectors": [
+    "Education"
+   ],
+   "hot": false,
+   "updated": "2026-12-11T22:50:00Z",
+   "sources": 4,
+   "title": "Universities warned about fake payroll emails",
+   "summary": "Staff at several universities received emails asking them to 'update bank details'. No losses reported.",
+   "ai": [
+    [
+     "Several universities warned staff about fake payroll emails.",
+     1
+    ],
+    [
+     "No financial losses have been reported.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "11 Dec",
+     "Jisc warning issued",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "Jisc",
+     "tier": "Official"
+    },
+    {
+     "name": "Times Higher Education",
+     "tier": "Press"
+    }
+   ],
+   "link": null
+  },
+  {
+   "id": "n10",
+   "status": "Developing",
+   "topic": "Vulnerability",
+   "region": "Global",
+   "sectors": [
+    "Technology"
+   ],
+   "hot": false,
+   "updated": "2026-12-12T05:30:00Z",
+   "sources": 10,
+   "title": "Browser vendor ships emergency fix for zero-day",
+   "summary": "Update fixes a memory flaw that the vendor says is exploited in the wild. Auto-update rolls out over the next days.",
+   "ai": [
+    [
+     "The browser vendor shipped an emergency update for a memory flaw.",
+     1
+    ],
+    [
+     "It says an exploit exists in the wild.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "06:10",
+     "Fix released",
+     true
+    ]
+   ],
+   "list": [
+    {
+     "name": "Vendor release notes",
+     "tier": "Vendor"
+    },
+    {
+     "name": "BleepingComputer",
+     "tier": "Press"
+    }
+   ],
+   "link": "vulnerabilities"
+  },
+  {
+   "id": "n11",
+   "status": "Confirmed",
+   "topic": "Ransomware",
+   "region": "US",
+   "sectors": [
+    "Healthcare"
+   ],
+   "hot": false,
+   "updated": "2026-12-11T19:30:00Z",
+   "sources": 13,
+   "title": "US hospital group restores systems three weeks after attack",
+   "summary": "Patient records systems are back. The group says some data was taken and it will contact affected patients.",
+   "ai": [
+    [
+     "The hospital group has restored its patient records systems.",
+     1
+    ],
+    [
+     "It confirmed that some data was taken.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "10 Dec",
+     "Systems restored",
+     false
+    ],
+    [
+     "19 Nov",
+     "Attack disclosed",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "Hospital statement",
+     "tier": "Official"
+    },
+    {
+     "name": "HHS",
+     "tier": "Official"
+    },
+    {
+     "name": "AP",
+     "tier": "Press"
+    }
+   ],
+   "link": "ransomware"
+  },
+  {
+   "id": "n12",
+   "status": "Quiet",
+   "topic": "Advisory",
+   "region": "Global",
+   "sectors": [
+    "Manufacturing"
+   ],
+   "hot": false,
+   "updated": "2026-12-11T11:10:00Z",
+   "sources": 3,
+   "title": "ICS advisories for three industrial controller vendors",
+   "summary": "Routine advisories cover flaws in controllers used in manufacturing. No exploitation known.",
+   "ai": [
+    [
+     "CISA published advisories for three industrial controller vendors.",
+     1
+    ],
+    [
+     "No exploitation is known.",
+     1
+    ]
+   ],
+   "timeline": [
+    [
+     "10 Dec",
+     "Advisories published",
+     false
+    ]
+   ],
+   "list": [
+    {
+     "name": "CISA ICS",
+     "tier": "Official"
+    }
+   ],
+   "link": null
+  }
+ ]
+}
