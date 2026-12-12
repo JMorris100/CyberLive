@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Cyber Live · Vulnerability</title>
-<meta name="description" content="Full vulnerability page: verdict, evidence, fix and sources.">
+<meta name="description" content="Full vulnerability page.">
 <meta name="theme-color" content="#0B0B0B">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cl-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
@@ -13,45 +13,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css">
-<link rel="stylesheet" href="/assets/vulns.css">
 <script src="/assets/app.js" defer></script>
 <script src="/assets/vulns.js" defer></script>
 </head>
 <body data-pillar="vulnerabilities">
 <a class="skip" href="#main">Skip to content</a>
 <header data-shell class="top"></header>
-<main id="main">
-<div id="vulns" class="v-detailwrap" data-view="detail">
-  <a class="v-back mono" href="/vulnerabilities/">← Back to Exploited now</a>
-  <p class="mono mute" data-status>Loading…</p>
-  <article class="v-detail" hidden>
-    <header class="v-dhead">
-      <div class="row"><span data-d-tier></span><span class="mono mute" style="font-size:12px" data-d-meta></span><span class="chip" data-sample hidden>Sample data</span></div>
-      <h1 data-d-title></h1>
-      <p class="v-verdict" data-d-verdict></p>
-    </header>
-    <div class="grid">
-      <div class="col-main v-dmain">
-        <section aria-labelledby="s-what"><h2 class="lbl" id="s-what">What's happening</h2><p class="v-summary" data-d-summary></p><p class="v-small" data-d-summary-src></p></section>
-        <section aria-labelledby="s-fix"><h2 class="lbl" id="s-fix">How to fix it</h2><ol class="v-steps" data-d-steps></ol></section>
-        <section aria-labelledby="s-ver"><h2 class="lbl" id="s-ver">Affected versions</h2>
-          <div class="table-wrap panel" style="padding:0"><table class="t"><thead><tr><th scope="col">Branch</th><th scope="col">Affected</th><th scope="col">Fixed in</th></tr></thead><tbody data-d-versions></tbody></table></div></section>
-        <section aria-labelledby="s-time"><h2 class="lbl" id="s-time">Evidence timeline</h2><ol class="tl" data-d-timeline></ol><p class="v-small" data-d-speed></p></section>
-        <section aria-labelledby="s-rel"><h2 class="lbl" id="s-rel">Elsewhere on Cyber Live</h2><div class="v-related" data-d-related></div></section>
-      </div>
-      <aside class="col-side">
-        <section class="panel v-facts" aria-labelledby="s-facts"><h2 class="lbl" id="s-facts">Key facts</h2><dl data-d-facts></dl></section>
-        <section class="panel invert" aria-labelledby="s-watch"><h2 class="lbl" id="s-watch">Your watchlist</h2><p class="v-watch-big" data-d-watch></p><p style="margin:0;font-size:14px" data-d-watch-sub></p></section>
-        <div class="v-actions">
-          <button type="button" class="pill-btn solid">Share to Teams or Slack</button>
-          <button type="button" class="pill-btn">Copy client brief</button>
-          <button type="button" class="pill-btn">Mark handled</button>
-        </div>
-        <section class="panel" aria-labelledby="s-src"><h2 class="lbl" id="s-src">Sources</h2><ul class="v-sources" data-d-sources></ul><p class="note">Outside sources open in a new tab.</p></section>
-      </aside>
-    </div>
-  </article>
-</div>
+<div class="pagebar"><a class="btn" href="/vulnerabilities/">← Back</a><h1><span id="d-title">Vulnerability</span></h1><span class="chip" data-sample hidden>Sample data</span><div class="filters"></div><span class="count" aria-live="polite"></span></div>
+<main id="main" style="grid-template-columns:1.4fr 1fr">
+<section class="box " style="" aria-labelledby="d-main-h"><div class="box-h"><h2 class="lbl" id="d-main-h">What is happening</h2></div><div class="box-b" id="d-main"></div></section><section class="box " style="" aria-labelledby="d-side-h"><div class="box-h"><h2 class="lbl" id="d-side-h">Key facts</h2></div><div class="box-b" id="d-side"></div></section>
 </main>
 </body>
 </html>

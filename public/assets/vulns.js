@@ -1,135 +1,87 @@
-// Cyber Live: Vulnerabilities pillar. Ranked board with filters, Patch Tuesday and class panels, and the full vulnerability page.
+// Cyber Live: Vulnerabilities. Ranked list with a verdict pane, Patch Tuesday, and the full vulnerability page.
 (() => {
-  const root = document.getElementById('vulns');
-  if (!root || !window.CL) return;
-  const {el, load, filterBar, mini, bars, ago} = CL;
-  const TIER = {act: 'Act now', likely: 'Likely next', watch: 'Watch'};
+  if (document.body.dataset.pillar !== 'vulnerabilities' || !window.CL) return;
+  const {el, load, dropdowns, ago, sample} = CL;
+  const TIER = {act: 'ACT NOW', likely: 'LIKELY NEXT', watch: 'WATCH'};
   const ORDER = {act: 0, likely: 1, watch: 2};
-  const HOTBADGE = /Exploited|Ransomware|Zero-day|Mass/;
-  const $ = s => document.querySelector(s);
-  const tierPill = (t, big) => el('span', {class: 'v-tier ' + t + (big ? ' big' : '')}, TIER[t].toUpperCase());
-  const watchText = v => v.watchlist.length ? `${v.watchlist.length} of your client${v.watchlist.length === 1 ? '' : 's'}` : 'No watchlist match';
-  const detailUrl = v => '/vulnerabilities/cve/?id=' + encodeURIComponent(v.id);
+  const pill = t => el('span', {class: 'pill ' + t}, TIER[t]);
   const uniq = (items, k) => [...new Set(items.map(i => i[k]))].sort().map(v => ({value: v, label: v}));
+  const url = v => '/vulnerabilities/cve/?id=' + encodeURIComponent(v.id);
+  const clients = v => v.watchlist.length ? `${v.watchlist.length} of your clients` : 'No watchlist match';
+  const isDetail = location.pathname.includes('/cve/');
 
-  function common(data) {
-    if (data.sample) document.querySelectorAll('[data-sample]').forEach(n => n.hidden = false);
-  }
-
-  // ---------- board ----------
   function board(data) {
     const items = [...data.items].sort((a, b) => ORDER[a.tier] - ORDER[b.tier] || b.score - a.score)
-      .map(i => ({...i, flags: [i.kev ? 'In CISA KEV' : null, i.ransomware ? 'Ransomware use' : null, i.watchlist.length ? 'On my watchlist' : null, i.fix.status === 'Patch available' ? 'Patch available' : 'No patch yet'].filter(Boolean)}));
-    const count = t => items.filter(i => i.tier === t).length;
-    $('[data-counts]').textContent = `${count('act')} act now · ${count('likely')} likely next · updated ${CL.hhmm(data.updated)}`;
-    const state = {open: items[0]?.id ?? null};
-    const list = document.getElementById('v-list');
-
-    const card = v => el('div', {class: 'v-card', id: 'card-' + v.id, hidden: state.open !== v.id},
-      el('p', {class: 'v-verdict'}, v.verdict),
-      el('div', {class: 'v-facts3'},
-        el('div', {class: 'v-fact'}, el('span', {class: 'lbl'}, 'Exploited'), el('b', {}, v.exploited.value), el('span', {}, v.exploited.sources)),
-        el('div', {class: 'v-fact'}, el('span', {class: 'lbl'}, 'Affects'), el('b', {}, v.affects.value), el('span', {}, watchText(v))),
-        el('div', {class: 'v-fact'}, el('span', {class: 'lbl'}, 'Fix'), el('b', {}, v.fix.short), el('span', {}, v.fix.sub))),
-      el('div', {class: 'v-btns'},
-        el('a', {class: 'pill-btn solid', href: detailUrl(v)}, 'Open full page'),
-        el('button', {type: 'button', class: 'pill-btn'}, 'Share to Teams'),
-        el('button', {type: 'button', class: 'pill-btn', style: {border: 0, color: 'var(--mute)'}}, 'Mark handled')));
-
-    const row = v => {
-      const open = state.open === v.id;
-      return el('li', {},
-        el('button', {type: 'button', class: 'v-row', 'aria-expanded': String(open), 'aria-controls': 'card-' + v.id,
-          onclick: () => { state.open = open ? null : v.id; render(); document.querySelector(`[aria-controls="card-${CSS.escape(v.id)}"]`)?.focus(); }},
-          tierPill(v.tier),
-          el('span', {class: 'v-name'}, el('b', {}, `${v.vendor} ${v.product}`), el('span', {}, `${v.flaw} · ${v.id}`)),
-          el('span', {class: 'v-badges'}, v.badges.slice(0, 3).map(b => el('span', {class: 'v-badge' + (HOTBADGE.test(b) ? ' hot' : '')}, b))),
-          el('span', {class: 'v-fixcell'}, v.fix.status),
-          el('span', {class: 'v-seen'}, `${open ? '▾' : '▸'} ${ago(v.seen).replace(' ago', '')}`)),
-        card(v));
-    };
-
-    const fb = filterBar(document.getElementById('v-filters'), {
+      .map(i => ({...i, flags: [i.kev ? 'kev' : null, i.ransomware ? 'ransom' : null, i.fix.status === 'Patch available' ? null : 'nopatch', i.watchlist.length ? 'watch' : null].filter(Boolean)}));
+    let sel = items[0]?.id;
+    const f = dropdowns(document.querySelector('.filters'), {
       items,
       groups: [
-        {key: 'tier', label: 'Tier', options: [{value: 'act', label: 'Act now', hot: true}, {value: 'likely', label: 'Likely next'}, {value: 'watch', label: 'Watch'}]},
-        {key: 'exposure', label: 'Exposure', options: uniq(items, 'exposure')},
-        {key: 'flags', label: 'Show only', multi: true, options: ['In CISA KEV', 'Ransomware use', 'No patch yet', 'On my watchlist'].map(v => ({value: v, label: v}))},
+        {key: 'tier', label: 'Tier', all: 'All tiers', options: [{value: 'act', label: 'Act now'}, {value: 'likely', label: 'Likely next'}, {value: 'watch', label: 'Watch'}]},
+        {key: 'exposure', label: 'Exposure', all: 'All exposure', options: uniq(items, 'exposure')},
+        {key: 'class', label: 'Product class', all: 'All products', options: uniq(items, 'class')},
+        {key: 'flags', label: 'Show only', all: 'Show all', options: [{value: 'kev', label: 'In CISA KEV'}, {value: 'ransom', label: 'Ransomware use'}, {value: 'nopatch', label: 'No patch yet'}, {value: 'watch', label: 'On my watchlist'}]},
       ],
-      search: 'Search vendor, product or CVE',
+      search: 'Search vendor, product, CVE',
       onChange: render,
     });
-    // product class and type live in the side panel and as a dropdown so the bar stays one row
-    let cls = '';
-    const clsSel = el('select', {class: 'fsel', 'aria-label': 'Product class', onchange: e => { cls = e.target.value; render(); }},
-      el('option', {value: ''}, 'All product classes'), uniq(items, 'class').map(o => el('option', {value: o.value}, o.value)));
-    document.getElementById('v-filters').firstChild.before(el('div', {class: 'fgroup'}, el('span', {class: 'lbl'}, 'Product class'), clsSel));
+
+    function detail(v) {
+      const d = document.getElementById('detail');
+      if (!v) { d.replaceChildren(el('p', {class: 'empty'}, 'Pick a vulnerability.')); return; }
+      d.replaceChildren(el('div', {class: 'detail'},
+        el('div', {class: 'row'}, pill(v.tier), el('span', {class: 't'}, `${v.id} · ${ago(v.seen)} ago`)),
+        el('h3', {}, v.verdict),
+        el('div', {class: 'kv'},
+          el('div', {}, el('span', {class: 'lbl'}, 'Exploited'), el('b', {}, v.exploited.value), el('span', {class: 'mute'}, v.exploited.sources)),
+          el('div', {}, el('span', {class: 'lbl'}, 'Affects'), el('b', {}, v.affects.value), el('span', {class: 'mute'}, clients(v))),
+          el('div', {}, el('span', {class: 'lbl'}, 'Fix'), el('b', {}, v.fix.short), el('span', {class: 'mute'}, v.fix.sub))),
+        el('p', {class: 'mute'}, v.summary),
+        el('div', {class: 'row'}, el('a', {class: 'btn solid', href: url(v)}, 'Open full page'), el('button', {type: 'button', class: 'btn'}, 'Share to Teams'))));
+    }
 
     function render() {
-      const rows = items.filter(i => fb.matches(i, ['vendor', 'product', 'id', 'flaw', 'type']) && (!cls || i.class === cls));
-      fb.setCount(rows.length, items.length, 'vulnerabilities');
-      list.replaceChildren(...(rows.length ? rows.map(row) : [el('li', {class: 'empty'}, 'Nothing matches these filters.')]));
+      const rows = items.filter(i => f.matches(i, ['vendor', 'product', 'id', 'flaw']));
+      f.setCount(rows.length, items.length, 'vulnerabilities');
+      if (!rows.some(i => i.id === sel)) sel = rows[0]?.id;
+      document.getElementById('list').replaceChildren(...(rows.length ? rows.map(v => el('li', {}, el('button', {type: 'button', class: 'item', 'aria-pressed': String(v.id === sel), onclick: () => { sel = v.id; render(); }},
+        pill(v.tier),
+        el('span', {}, el('b', {}, `${v.vendor} ${v.product}`), el('div', {class: 'mute'}, `${v.flaw} · ${v.badges.slice(0, 2).join(' · ')} · ${v.fix.status}`)),
+        el('span', {class: 't'}, ago(v.seen))))) : [el('li', {class: 'empty'}, 'Nothing matches.')]));
+      detail(rows.find(i => i.id === sel));
     }
     render();
 
-    // Patch Tuesday
     const pt = data.patchTuesday;
-    document.getElementById('pt').replaceChildren(
-      el('div', {class: 'panel-head', style: {marginBottom: 0}}, el('h2', {class: 'lbl', id: 'pt-h'}, 'Patch Tuesday'), el('span', {class: 'lbl'}, pt.month)),
-      el('div', {class: 'pt-big'}, pt.total), el('div', {class: 'mute', style: {fontSize: '14px'}}, 'fixes from Microsoft this month'),
-      el('div', {class: 'pt-grid'}, el('div', {}, el('b', {}, pt.zeroDays), el('span', {}, 'zero-days')), el('div', {}, el('b', {}, pt.exploited), el('span', {}, 'exploited')), el('div', {}, el('b', {}, new Date(pt.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})), el('span', {}, 'released'))),
-      el('p', {class: 'mute', style: {margin: '16px 0 0', fontSize: '13px'}}, pt.note));
-
-    // by class, filterable by tier
-    const drawCls = t => {
-      const c = {};
-      items.filter(i => !t || i.tier === t).forEach(i => { c[i.class] = c[i.class] || {n: 0, hot: false}; c[i.class].n++; if (i.tier === 'act') c[i.class].hot = true; });
-      bars(document.getElementById('cls'), Object.entries(c).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => ({label: k, value: v.n, hot: v.hot, tip: `<b>${CL.esc(k)}</b>${v.n} vulnerabilit${v.n === 1 ? 'y' : 'ies'}${v.hot ? '<br>Includes act-now items' : ''}`})));
-    };
-    mini(document.getElementById('cls-f'), [['', 'All'], ['act', 'Act now'], ['likely', 'Likely']], '', drawCls, 'Filter classes by tier');
-    drawCls('');
-    document.getElementById('cls').append(el('div', {class: 'legend'}, el('span', {}, el('i', {class: 'hot'}), 'Has act-now items'), el('span', {}, el('i'), 'Other')));
-
-    // changes today
-    document.getElementById('vfeed').replaceChildren(...(data.feed || []).map(f => el('li', {}, el('time', {}, f.time), el('div', {}, el('div', {class: 'row', style: {gap: '8px'}}, el('span', {class: 'dot' + (f.hot ? ' hot' : ''), 'aria-hidden': 'true'}), el('span', {class: 'lbl', style: {fontSize: '10px'}}, f.hot ? 'Act now' : 'Update')), el('p', {}, f.text)))));
+    document.getElementById('pt').replaceChildren(el('div', {class: 'box-b', style: {padding: '10px 14px'}},
+      el('div', {class: 'row', style: {justifyContent: 'space-between'}}, el('span', {class: 'lbl'}, `Patch Tuesday · ${pt.month}`), el('span', {class: 't'}, new Date(pt.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}))),
+      el('div', {class: 'row', style: {gap: '20px', marginTop: '6px'}},
+        el('span', {}, el('span', {class: 'num'}, pt.total), ' fixes'), el('span', {}, el('span', {class: 'num'}, pt.zeroDays), ' zero-days'), el('span', {}, el('span', {class: 'num'}, pt.exploited), ' exploited'))));
   }
 
-  // ---------- full page ----------
-  function detail(data) {
+  function full(data) {
     const id = new URLSearchParams(location.search).get('id');
-    const v = data.items.find(i => i.id === id) || (!id && data.items[0]);
-    const status = $('[data-status]');
-    if (!v) { status.textContent = 'We could not find that vulnerability.'; return; }
+    const v = data.items.find(i => i.id === id) || data.items[0];
     document.title = `Cyber Live · ${v.vendor} ${v.product} · ${v.id}`;
-    $('[data-d-tier]').replaceWith(tierPill(v.tier, true));
-    $('[data-d-meta]').textContent = `${v.id} · ${v.vendor} ${v.product} · updated ${ago(v.seen)}`;
-    $('[data-d-title]').textContent = v.title;
-    $('[data-d-verdict]').textContent = v.verdict;
-    $('[data-d-summary]').textContent = v.summary;
-    $('[data-d-summary-src]').textContent = `AI summary from ${v.summarySources}.`;
-    $('[data-d-steps]').replaceChildren(...v.fix.steps.map(s => el('li', {}, s)));
-    $('[data-d-versions]').replaceChildren(...v.versions.map(r => el('tr', {}, ...r.map(c => el('td', {}, c)))));
-    $('[data-d-timeline]').replaceChildren(...v.timeline.map(([d, what, src]) => el('li', {class: /exploit|KEV|Ransomware|wild|NCSC/i.test(what) && !/code|Proof/i.test(what) ? 'hot' : ''}, el('time', {}, d), el('span', {}, el('b', {}, what), ` · ${src}`))));
-    $('[data-d-speed]').textContent = v.speed;
-    const rel = [];
-    if (v.related.news) rel.push(el('a', {href: '/news/'}, el('b', {}, `${v.related.news} news ${v.related.news === 1 ? 'story' : 'stories'}`), el('span', {}, 'News')));
-    if (v.related.ransomware) rel.push(el('a', {href: '/ransomware/'}, el('b', {}, `${v.related.ransomware} ransomware group`), el('span', {}, 'Ransomware')));
-    if (v.related.trend) rel.push(el('a', {href: '/trends/'}, el('b', {}, v.related.trend), el('span', {}, 'Trends')));
-    $('[data-d-related]').replaceChildren(...(rel.length ? rel : [el('p', {class: 'v-small'}, 'Nothing linked yet.')]));
-    const facts = [
-      ['Exploited', v.exploited.value], ['Ransomware', v.ransomware ? 'Known use' : 'Not known'],
-      ['Severity', `${v.cvss.severity} · CVSS ${v.cvss.score}`], ['Likelihood', `${Math.round(v.epss.p * 100)}% · EPSS, ${v.epss.trend}`],
-      ['Exposure', v.exposure], ['Type', v.type], ['Product class', v.class], ['Confidence', v.confidence],
-      ['KEV due date', v.kev ? v.kev.due : 'Not in KEV'], ['Cyber Live score', `${v.score} / 100`]];
-    $('[data-d-facts]').replaceChildren(...facts.map(([k, val]) => el('div', {}, el('dt', {}, k), el('dd', {}, val))));
-    $('[data-d-watch]').textContent = v.watchlist.length ? `Affects ${watchText(v)}` : 'No watchlist match';
-    $('[data-d-watch-sub]').textContent = v.watchlist.length ? `${v.watchlist.join(', ')} run this product.` : 'Add products to your watchlist to see client matches.';
-    const src = [['CISA KEV catalogue', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'], ['VulnCheck KEV', 'https://www.vulncheck.com/kev'], ['FIRST EPSS', 'https://www.first.org/epss/'], ['CVE record', 'https://www.cve.org/'], ['Vendor advisory', null]];
-    $('[data-d-sources]').replaceChildren(...src.map(([n, u]) => el('li', {}, u ? el('a', {href: u, target: '_blank', rel: 'noopener'}, n + ' ↗') : el('span', {class: 'mute'}, n + ' (link when live)'))));
-    status.remove();
-    $('.v-detail').hidden = false;
+    document.getElementById('d-title').replaceChildren(`${v.vendor} ${v.product} `, el('span', {class: 't'}, v.id));
+    document.querySelector('.filters').replaceChildren(pill(v.tier), el('span', {class: 'mute'}, v.verdict));
+    document.querySelector('.count').textContent = `Updated ${ago(v.seen)} ago`;
+    const sec = (title, ...kids) => el('div', {}, el('p', {class: 'lbl', style: {marginBottom: '6px'}}, title), ...kids);
+    document.getElementById('d-main').replaceChildren(el('div', {class: 'detail'},
+      el('h3', {}, v.title),
+      el('p', {}, v.summary), el('p', {class: 't'}, `AI summary from ${v.summarySources}`),
+      sec('How to fix it', el('ol', {style: {margin: 0, paddingLeft: '18px'}}, v.fix.steps.map(s => el('li', {}, s)))),
+      sec('Evidence timeline', el('ul', {class: 'tl'}, v.timeline.map(([d, what, src]) => el('li', {class: /exploit|KEV|Ransomware|wild/i.test(what) && !/Proof/i.test(what) ? 'hot' : ''}, el('span', {class: 't'}, d), el('span', {}, el('b', {}, what), ` · ${src}`)))))));
+    const facts = [['Exploited', v.exploited.value], ['Ransomware', v.ransomware ? 'Known use' : 'Not known'], ['Severity', `${v.cvss.severity} · CVSS ${v.cvss.score}`],
+      ['Likelihood', `EPSS ${Math.round(v.epss.p * 100)}%, ${v.epss.trend}`], ['Exposure', v.exposure], ['Type', v.type], ['KEV due', v.kev ? v.kev.due : 'Not in KEV'], ['Your clients', v.watchlist.join(', ') || 'None']];
+    const src = [['CISA KEV', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'], ['VulnCheck KEV', 'https://www.vulncheck.com/kev'], ['FIRST EPSS', 'https://www.first.org/epss/'], ['CVE record', 'https://www.cve.org/']];
+    document.getElementById('d-side').replaceChildren(el('div', {class: 'detail'},
+      el('table', {class: 'tbl'}, el('tbody', {}, facts.map(([k, x]) => el('tr', {}, el('td', {class: 'mute'}, k), el('td', {class: 'r'}, el('b', {}, x)))))),
+      sec('Affected versions', el('table', {class: 'tbl'}, el('thead', {}, el('tr', {}, el('th', {}, 'Branch'), el('th', {}, 'Affected'), el('th', {}, 'Fixed'))), el('tbody', {}, v.versions.map(r => el('tr', {}, r.map(c => el('td', {}, c))))))),
+      sec('Sources', el('div', {class: 'row', style: {flexWrap: 'wrap', gap: '6px 12px'}}, src.map(([n, u]) => el('a', {href: u, target: '_blank', rel: 'noopener'}, n + ' ↗')))),
+      el('div', {class: 'row'}, el('button', {type: 'button', class: 'btn solid'}, 'Share to Teams'), el('button', {type: 'button', class: 'btn'}, 'Mark handled'))));
   }
 
-  load('/data/vulnerabilities.json').then(data => { common(data); (root.dataset.view === 'detail' ? detail : board)(data); })
-    .catch(e => { console.error(e); const s = $('[data-status]') || $('[data-counts]'); if (s) s.textContent = 'Could not load vulnerability data.'; });
+  load('/data/vulnerabilities.json').then(d => { sample(d); (isDetail ? full : board)(d); })
+    .catch(e => { console.error(e); document.querySelector('.count').textContent = 'Could not load data.'; });
 })();

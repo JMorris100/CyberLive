@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Cyber Live · Ransomware</title>
-<meta name="description" content="Ransomware victims and groups by sector and country, with a UK focus.">
+<meta name="description" content="Ransomware victims and groups, with a UK focus.">
 <meta name="theme-color" content="#0B0B0B">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cl-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
@@ -19,47 +19,9 @@
 <body data-pillar="ransomware">
 <a class="skip" href="#main">Skip to content</a>
 <header data-shell class="top"></header>
-<main id="main">
-<section class="hero">
-  <div class="hero-text">
-    <div class="row"><span class="lbl">Ransomware</span><span class="chip" data-sample hidden>Sample data</span></div>
-    <h1><span class="hotword">Victims and groups, tracked live</span></h1>
-    <p class="lede">Claims from leak sites, checked against other sources. We never link to leaked data, and we hide individuals and sole traders.</p>
-  </div>
-  <div class="hero-meta"><div class="seg" role="group" aria-label="Focus" id="focus"></div><span class="mono mute" style="font-size:12px" data-counts>Loading…</span></div>
-</section>
-<div id="ransom">
-  <section class="stats" id="kpis" aria-label="Key numbers"></section>
-  <div id="r-filters" style="margin-top:24px"></div>
-  <div class="grid">
-    <div class="col-main">
-      <section class="panel" aria-labelledby="wk-h">
-        <div class="panel-head"><h2 class="lbl" id="wk-h">Claimed victims per week</h2><div id="wk-f"></div></div>
-        <div id="weeks"></div>
-      </section>
-      <section class="panel" aria-labelledby="vic-h">
-        <div class="panel-head"><h2 class="lbl" id="vic-h">Latest victims</h2><span class="mono mute" style="font-size:12px" id="vic-n"></span></div>
-        <div class="table-wrap"><table class="t"><thead><tr><th scope="col">Organisation</th><th scope="col">Group</th><th scope="col">Sector</th><th scope="col">Country</th><th scope="col">Status</th><th scope="col" class="num">Claimed</th></tr></thead><tbody id="victims"></tbody></table></div>
-        <p class="note">Status: Claimed (leak site only), Corroborated (a second source), Confirmed (the victim or a regulator), Disputed, Removed.</p>
-      </section>
-    </div>
-    <aside class="col-side">
-      <section class="panel" aria-labelledby="grp-h">
-        <div class="panel-head"><h2 class="lbl" id="grp-h">Most active groups</h2><div id="grp-f"></div></div>
-        <div id="groups"></div>
-      </section>
-      <section class="panel" aria-labelledby="sec-h">
-        <div class="panel-head"><h2 class="lbl" id="sec-h">Sectors hit</h2><div id="sec-f"></div></div>
-        <div id="sectors"></div>
-      </section>
-      <section class="panel" aria-labelledby="cty-h">
-        <div class="panel-head"><h2 class="lbl" id="cty-h">Countries</h2></div>
-        <div id="countries"></div>
-      </section>
-    </aside>
-  </div>
-  <p class="attr" id="attr"></p>
-</div>
+<div class="pagebar"><h1>Ransomware</h1><span class="chip" data-sample hidden>Sample data</span><div class="filters"></div><span class="count" aria-live="polite"></span></div>
+<main id="main" style="grid-template-columns:1.5fr 1fr;grid-template-rows:auto minmax(0,.8fr) minmax(0,1.2fr)">
+<section class="stats" id="kpis" style="grid-column:1/-1" aria-label="Key numbers"></section><section class="box " style="" aria-labelledby="weeks-h"><div class="box-h"><h2 class="lbl" id="weeks-h">Claimed victims per week</h2></div><div class="box-b" id="weeks"></div></section><section class="box " style="" aria-labelledby="groups-h"><div class="box-h"><h2 class="lbl" id="groups-h">Most active groups</h2></div><div class="box-b" id="groups"></div></section><section class="box " style="" aria-labelledby="vic-b-h"><div class="box-h"><h2 class="lbl" id="vic-b-h">Latest victims</h2></div><div class="box-b" id="vic-b"><table class="tbl"><thead><tr><th>Organisation</th><th>Group</th><th>Sector</th><th>Country</th><th>Status</th><th class="r">Claimed</th></tr></thead><tbody id="victims"></tbody></table></div></section><section class="box " style="" aria-labelledby="sectors-h"><div class="box-h"><h2 class="lbl" id="sectors-h">Sectors hit</h2></div><div class="box-b" id="sectors"></div></section>
 </main>
 </body>
 </html>

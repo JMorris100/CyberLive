@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Cyber Live · Today</title>
-<meta name="description" content="Today's highest priority cyber threats across news, vulnerabilities, ransomware and trends.">
+<meta name="description" content="Today's highest priority cyber threats across every pillar.">
 <meta name="theme-color" content="#0B0B0B">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cl-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0B'/%3E%3Cg fill='none' stroke='%23F4F4F2' stroke-width='14' stroke-linecap='round' transform='translate(16 16) scale(.8)'%3E%3Cpath d='M96.97 63.03A24 24 0 1 0 96.97 96.97'/%3E%3Cpath d='M112.53 47.47A46 46 0 1 0 112.53 112.53'/%3E%3Cpath d='M128.08 31.92A68 68 0 1 0 128.08 128.08'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='10' fill='%23F4F4F2'/%3E%3C/svg%3E">
@@ -15,38 +15,12 @@
 <link rel="stylesheet" href="/assets/app.css">
 <script src="/assets/app.js" defer></script>
 </head>
-<body>
+<body data-page="today">
 <a class="skip" href="#main">Skip to content</a>
 <header data-shell class="top"></header>
-<main id="main">
-<section class="hero">
-  <div class="hero-text">
-    <div class="row"><span class="lbl"><span id="date"></span></span><span class="chip" data-sample hidden>Sample data</span></div>
-    <h1><span data-headline>Today</span></h1>
-    <p class="lede">The highest priority items across News, Vulnerabilities, Ransomware and Trends, ranked for you.</p>
-  </div>
-  <div class="hero-meta"><span class="row" style="gap:8px"><span class="dot live" aria-hidden="true"></span><span class="lbl" style="color:var(--ink)">Live</span></span><span class="mono mute" style="font-size:12px" data-status>Loading…</span></div>
-</section>
-<div id="today" class="grid">
-  <div class="col-main">
-    <section class="panel invert brief" aria-labelledby="brief-h">
-      <div class="panel-head"><h2 class="lbl" id="brief-h">Read this first · updated <span data-updated>–</span></h2><div id="brief-f"></div></div>
-      <ol id="brief-list"></ol>
-    </section>
-    <section aria-labelledby="cards-h">
-      <div class="panel-head"><h2 class="lbl" id="cards-h" style="color:var(--ink)">By pillar</h2><div id="cards-f"></div></div>
-      <div class="cards" id="cards"></div>
-    </section>
-  </div>
-  <aside class="col-side">
-    <section class="panel feed" aria-labelledby="feed-h">
-      <div class="panel-head"><h2 class="lbl" id="feed-h">Live feed</h2></div>
-      <div id="feed-f" style="margin-bottom:6px"></div>
-      <ul class="list" id="feed-list"></ul>
-    </section>
-  </aside>
-</div>
-<script>document.getElementById('date').textContent = new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'});</script>
+<div class="pagebar"><h1>Today</h1><span class="chip" data-sample hidden>Sample data</span><div class="filters"></div><span class="count" aria-live="polite"></span></div>
+<main id="main" style="grid-template-columns:1.3fr 1fr .8fr">
+<section class="box inv" style="" aria-labelledby="top-h"><div class="box-h"><h2 class="lbl" id="top-h">Top items</h2></div><div class="box-b" id="top-b"><ul class="rows" id="top"></ul></div></section><div id="pillars" style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;min-height:0"></div><section class="box " style="" aria-labelledby="feed-b-h"><div class="box-h"><h2 class="lbl" id="feed-b-h"><span class="row"><span class="dot live"></span>Live</span></h2></div><div class="box-b" id="feed-b"><ul class="rows" id="feed"></ul></div></section>
 </main>
 </body>
 </html>
